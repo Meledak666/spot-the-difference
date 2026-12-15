@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRRORFALL — The Twin Archive · Spot the Difference</title>
+<meta name="description" content="A spot-the-difference detective game: six illustrated twin worlds, 48 named cracks, a synchronised Twin Lens, Rush and Zen modes, a daily mirror and a lore journal. Fully offline.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="half left"></span><span class="half right"></span></div>
+      <div class="brand-text">
+        <h1>MIRRORFALL</h1>
+        <p>The Twin Archive</p>
+      </div>
+    </div>
+
+    <div class="chapter-heading">
+      <div id="chapter-kicker">Chapter 1 of 6 · Story</div>
+      <div id="chapter-title">The Clockwork Conservatory</div>
+    </div>
+
+    <div class="hud" role="status" aria-label="Game status">
+      <div class="hud-pill counter-pill" title="Differences still hiding">
+        <span id="left-count">8</span><span class="counter-word">LEFT</span>
+      </div>
+      <div class="hud-pill" title="Score"><span class="hud-label">Score</span><span id="score-value">0</span></div>
+      <div class="hud-pill" title="Streak multiplier"><span class="hud-label">Streak</span><span id="streak-value">×1</span></div>
+      <div class="hud-pill" id="timer-pill" title="Time"><span class="hud-label">Time</span><span id="timer-value">0:00</span></div>
+    </div>
+
+    <nav class="top-actions" aria-label="Game tools">
+      <button id="btn-hint" class="tool-btn accent" type="button" title="Reveal the region of one crack (H)">Hint <span id="hint-count">×3</span></button>
+      <button id="btn-lens" class="tool-btn" type="button" title="Twin Lens: synchronised magnifier on both panels (Z)" aria-pressed="false">Twin Lens</button>
+      <button id="btn-map" class="tool-btn" type="button" title="Chapter map">Map</button>
+      <button id="btn-journal" class="tool-btn" type="button" title="Lore journal of found cracks">Journal</button>
+      <button id="btn-help" class="tool-btn icon" type="button" title="How to play" aria-label="How to play">?</button>
+      <button id="btn-settings" class="tool-btn icon" type="button" title="Settings" aria-label="Settings">⚙</button>
+      <button id="btn-pause" class="tool-btn icon" type="button" title="Pause (P)" aria-label="Pause">❚❚</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <section class="panel-card" aria-label="Original picture">
+      <div class="panel-label"><span class="dot original"></span>ORIGINAL<span class="panel-sub">the world as remembered</span></div>
+      <canvas id="panel-original" width="600" height="520" tabindex="0" aria-label="Original scene. Click a difference, or use arrow keys and Enter."></canvas>
+    </section>
+    <div class="mirror-divider" aria-hidden="true"><span>✦</span></div>
+    <section class="panel-card" aria-label="Mirror picture">
+      <div class="panel-label"><span class="dot mirror"></span>MIRROR<span class="panel-sub">the world as reflected</span></div>
+      <canvas id="panel-mirror" width="600" height="520" tabindex="0" aria-label="Mirror scene. Click a difference, or use arrow keys and Enter."></canvas>
+    </section>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer id="bottombar">
+    <div class="found-log">
+      <div class="found-log-title">Cracks found <span id="found-fraction">0 / 8</span></div>
+      <div id="found-chips" class="found-chips"></div>
+    </div>
+    <div class="mode-box">
+      <div class="mode-label">Mode</div>
+      <div class="mode-switch" role="group" aria-label="Game mode">
+        <button type="button" data-mode="story" class="mode-btn active">Story</button>
+        <button type="button" data-mode="rush" class="mode-btn">Rush 90s</button>
+        <button type="button" data-mode="zen" class="mode-btn">Zen</button>
+        <button type="button" data-mode="daily" class="mode-btn">Daily</button>
+        <button type="button" data-mode="shuffle" class="mode-btn">Shuffle</button>
+      </div>
+      <div id="seed-label" class="seed-label"></div>
+    </div>
+    <div class="chapter-nav">
+      <button id="btn-prev" class="tool-btn" type="button">◀ Prev</button>
+      <button id="btn-restart" class="tool-btn" type="button" title="Restart chapter (R)">Restart</button>
+      <button id="btn-next" class="tool-btn accent" type="button">Next ▶</button>
+    </div>
+  </footer>
+</div>
+
+<div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+  <div class="overlay-card">
+    <button id="overlay-close" class="overlay-close" type="button" aria-label="Close">✕</button>
+    <h2 id="overlay-title">Overlay</h2>
+    <div id="overlay-body"></div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
